@@ -1,0 +1,70 @@
+Real2SAM2Real
+Copyright 2026 The Real2SAM2Real Authors:
+Jiayi Wu, Haoming Cai, Cornelia Fermuller, Christopher Metzler, Yiannis Aloimonos
+
+The code in this repository is licensed under the Apache License, Version 2.0
+(see the LICENSE file).
+
+
+================================================================================
+Third-party software
+================================================================================
+
+VideoX-Fun
+----------
+The directory `videox_fun/` and the file `configs/wan2.2_fun_a14b_inp.yaml`
+are taken from VideoX-Fun:
+
+    https://github.com/aigc-apps/VideoX-Fun
+    commit 4a86483cc2fca7bd146108382a139e1ddc4ecdbc
+    Apache License, Version 2.0
+
+The Python source files are unmodified copies of the files at that commit. The
+package `__init__.py` files are reduced versions of the upstream files, and the
+configuration file is the upstream `config/wan2.2/wan_civitai_i2v.yaml` with a
+header comment added. The header of each reduced file states what was removed.
+Several of these files are themselves derived from other open-source projects;
+the notices in their headers are retained.
+
+`real2sam2real/transformer.py` defines a subclass of the Wan transformer of
+VideoX-Fun. Its `forward` method follows the `forward` method of
+`videox_fun/models/wan_transformer3d.py`, reduced to the inputs Real2SAM2Real
+uses and extended by the geometry patch embedding.
+
+Diffusers
+---------
+`real2sam2real/pipeline.py` contains a copy of the function
+`retrieve_timesteps` from Hugging Face Diffusers
+(https://github.com/huggingface/diffusers, Apache License, Version 2.0). The
+text-encoding, mask-preparation and latent-decoding steps of the same file
+follow the Wan2.2-Fun pipelines of VideoX-Fun.
+
+
+================================================================================
+Base model and Real2SAM2Real weights
+================================================================================
+
+Real2SAM2Real is built on Wan2.2-Fun-A14B-InP
+
+    https://huggingface.co/alibaba-pai/Wan2.2-Fun-A14B-InP
+
+an image-to-video (inpainting) variant of the Wan2.2 video generation model
+(https://github.com/Wan-Video/Wan2.2). The base model is not part of this
+repository. It is downloaded separately and is distributed by its authors under
+the license stated on its model card.
+
+The Real2SAM2Real weights are a derivative adapter for Wan2.2-Fun-A14B-InP.
+They consist of LoRA matrices and one added input layer for the high-noise and
+the low-noise expert of the base model, and they cannot be used without it.
+
+
+================================================================================
+Example media
+================================================================================
+
+The reference images distributed with this repository (under `examples/`, and
+in the figures under `assets/`) are images of third-party sources or frames of
+videos of the HumanVid dataset. The normal-map videos were rendered by the
+authors from 3D reconstructions of these images and videos. The media are
+provided for demonstration only. They are not covered by the license of the
+code and remain subject to the terms of their respective sources.

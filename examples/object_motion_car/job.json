@@ -1,0 +1,6 @@
+{
+  "reference": "reference.png",
+  "normal": "normal.mp4",
+  "prompt": "Two GT race cars are visible on the track, one in the lead and one following close behind. The foreground BMW race car with a large rear wing gradually shifts closer toward the viewer, rotating slightly to reveal more of its side profile and front wheel over time. The second car behind it remains stationary throughout. The camera is fixed and does not move at all; only the manipulated object moves, while every other object and the background stay completely still.",
+  "seed": 42
+}
